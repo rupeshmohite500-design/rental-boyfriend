@@ -71,7 +71,7 @@ async function refreshAdminDashboard(){
  const customers=[...new Set((msgs||[]).map(x=>x.thread_email).filter(x=>x && x!==ADMIN_EMAIL))];
  document.getElementById('adminCustomers').innerHTML=msgErr?`<p class="small">${escapeHtml(msgErr.message)}</p>`:(customers.map(e=>`<button onclick="openAdminConversation('${encodeURIComponent(e)}')">${escapeHtml(e)}</button>`).join('')||'<p class="small">No customer messages yet.</p>');
  const {data:bookings,error:bErr}=await sb.from('bookings').select('*').order('created_at',{ascending:false}).limit(100);
- document.getElementById('adminBookings').innerHTML=bErr?`<p class="small">${escapeHtml(bErr.message)}</p>`:((bookings||[]).map(b=>`<div style="border-top:1px solid #444;padding:12px 0"><b>${escapeHtml(b.customer_name||'Customer')}</b><p class="small">${escapeHtml(b.customer_contact||'')} · ${escapeHtml(b.experience||'')} · ${escapeHtml(b.booking_date||'')} ${escapeHtml(b.booking_time||'')}</p><p class="small">${escapeHtml(b.meeting_location||'')} · ${escapeHtml(b.payment_method||'')} · ${escapeHtml(b.booking_status||'pending')}</p></div>`).join('')||'<p class="small">No booking requests yet.</p>');
+ document.getElementById('adminBookings').innerHTML=bErr?`<p class="small">${escapeHtml(bErr.message)}</p>`:((bookings||[]).map(b=>`<div style="border-top:1px solid #444;padding:12px 0"><b>${escapeHtml(b.customer_id||'Customer')}</b><p class="small">${escapeHtml(b.preferred_date||'')} ${escapeHtml(b.preferred_time||'')}</p><p class="small">${escapeHtml(b.meeting_location||'')} · ${escapeHtml(b.payment_method||'')} · ${escapeHtml(b.booking_status||'pending')}</p><p class="small">${escapeHtml(b.notes||'')}</p></div>`).join('')||'<p class="small">No booking requests yet.</p>');
 }
 async function openAdminConversation(encoded){
  activeChatEmail=decodeURIComponent(encoded);
@@ -125,8 +125,17 @@ async function loadMessages(){
 function selectChat(e){activeChatEmail=decodeURIComponent(e);loadMessages()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('bookingForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb||!currentUser){document.getElementById('bookingStatus').textContent='Please login first.';return}
- const row={customer_name:document.getElementById('bName').value.trim(),customer_contact:document.getElementById('bPhone').value.trim(),experience:document.getElementById('bExperience').value,booking_date:document.getElementById('bDate').value,booking_time:document.getElementById('bTime').value,duration:Number(document.getElementById('bDuration').value),meeting_location:document.getElementById('bLocation').value.trim(),payment_method:document.getElementById('bPayment').value,payment_status:'unpaid',booking_status:'pending',notes:document.getElementById('bNotes').value.trim()};
- const {error}=await sb.from('bookings').insert(row);document.getElementById('bookingStatus').textContent=error?error.message:'Booking request sent! We will contact you after review.';if(!error)e.target.reset();
+ const customerName=document.getElementById('bName').value.trim();
+ const customerPhone=document.getElementById('bPhone').value.trim();
+ const activity=document.getElementById('bExperience').value;
+ const duration=Number(document.getElementById('bDuration').value);
+ const extraNotes=document.getElementById('bNotes').value.trim();
+ const bookingNotes=[`Customer name: ${customerName}`,`Customer contact: ${customerPhone}`,`Activity: ${activity}`,`Duration: ${duration} hour(s)`,extraNotes?`Additional notes: ${extraNotes}`:''].filter(Boolean).join('\n');
+ // Match the existing Supabase bookings table columns; customer details are stored in notes.
+ const row={customer_id:currentUser.id,preferred_date:document.getElementById('bDate').value,preferred_time:document.getElementById('bTime').value,meeting_location:document.getElementById('bLocation').value.trim(),notes:bookingNotes,payment_method:document.getElementById('bPayment').value,payment_status:'unpaid',booking_status:'pending'};
+ const {error}=await sb.from('bookings').insert(row);
+ document.getElementById('bookingStatus').textContent=error?error.message:'Booking request sent! We will contact you after review.';
+ if(!error){e.target.reset();if(isAdminUser())refreshAdminDashboard();}
 });
 setInterval(()=>{if(currentUser&&document.getElementById('chatPanel').style.display==='flex')loadMessages()},8000);
 </script>
