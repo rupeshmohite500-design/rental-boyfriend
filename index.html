@@ -1,166 +1,93 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rental Boyfriend | Find Your Companion</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Boyfriend Pune | Companion</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0b0d;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{font-size:23px;font-weight:bold;color:#e8b4bd}
-.logo span{color:white}
-nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:75px 18px 55px;background:radial-gradient(ellipse at top,#39212b,#0b0b0d 70%)}
-.hero small{color:#e8aab9;letter-spacing:3px}
-.hero h1{font-size:clamp(35px,7vw,60px);margin:20px 0}
-.hero h1 span{color:#e8aab9}
-.hero p{color:#aaa;line-height:1.7;max-width:500px;margin:auto}
-.search{margin:30px auto;max-width:520px;display:flex;gap:8px}
-.search input{flex:1;min-width:0;padding:15px;border-radius:8px;border:1px solid #444;background:#171719;color:white}
-button{background:#d88fa4;color:#160d11;border:0;padding:14px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-section{padding:45px 6%}
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{font-size:30px}
-.heading p{color:#999;margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:#171719;border:1px solid #303034;border-radius:14px;overflow:hidden}
-.photo{height:220px;background:linear-gradient(135deg,#51303f,#19151b);display:flex;align-items:center;justify-content:center;font-size:65px;color:#e8b4bd}
-.info{padding:18px}
-.info h3{font-size:21px}
-.info p{color:#aaa;margin:9px 0}
-.price{color:#e8aab9;font-weight:bold;margin:15px 0}
-.book{width:100%}
-.about{text-align:center;background:#151416}
-.about p{color:#aaa;line-height:1.8;max-width:650px;margin:15px auto}
-footer{text-align:center;padding:28px;color:#888;border-top:1px solid #292929;font-size:13px}
-#booking{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:18px}
-.modal{background:#1b1b1e;padding:25px;border-radius:14px;width:100%;max-width:420px}
-.modal h2{margin-bottom:18px}
-.modal input,.modal select,.modal textarea{width:100%;padding:13px;margin:7px 0 13px;background:#101012;border:1px solid #444;color:white;border-radius:7px}
-.modal label{color:#ccc;font-size:13px}
-.modal button{width:100%;margin-top:10px}
-.close{float:right;background:#333;color:white;padding:7px 12px}
-@media(max-width:500px){nav a{margin-left:8px;font-size:12px}.logo{font-size:19px}}
+*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold;color:#e8b4bd}.logo span{color:#fff}nav a{color:#ddd;text-decoration:none;margin-left:14px;font-size:14px}
+button{background:#d88fa4;color:#160d11;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.secondary{background:#29292e;color:#fff}.hero{text-align:center;padding:65px 18px 48px;background:radial-gradient(ellipse at top,#39212b,#0b0b0d 70%)}
+.hero small{color:#e8aab9;letter-spacing:3px}.hero h1{font-size:clamp(34px,7vw,58px);margin:18px 0}.hero h1 span{color:#e8aab9}.hero p{color:#aaa;line-height:1.7;max-width:650px;margin:auto}
+section{padding:42px 6%}.heading{text-align:center;margin-bottom:28px}.heading p,.muted{color:#aaa}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,.panel{background:#171719;border:1px solid #303034;border-radius:14px;overflow:hidden}.photo{height:180px;background:linear-gradient(135deg,#51303f,#19151b);display:flex;align-items:center;justify-content:center;font-size:65px;color:#e8b4bd}
+.info{padding:18px}.info p{color:#aaa;margin:9px 0}.price{color:#e8aab9;font-weight:bold;margin:14px 0}
+.about{text-align:center;background:#151416}.about p{color:#aaa;line-height:1.8;max-width:680px;margin:15px auto}footer{text-align:center;padding:25px;color:#888;border-top:1px solid #292929;font-size:13px}
+.modalback{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:16px;z-index:20}.modal{background:#1b1b1e;padding:22px;border-radius:14px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.modal input,.modal select,.modal textarea{width:100%;padding:12px;margin:6px 0 12px;background:#101012;border:1px solid #444;color:white;border-radius:7px}
+.modal label{color:#ccc;font-size:13px}.modal button{margin:5px 4px 5px 0}.close{float:right;background:#333;color:white}
+#chatLauncher{position:fixed;right:16px;bottom:18px;z-index:10;box-shadow:0 5px 20px #0008}
+#chatPanel{display:none;position:fixed;right:12px;bottom:76px;width:min(370px,calc(100vw - 24px));height:min(540px,72vh);z-index:11;background:#171719;border:1px solid #555;border-radius:14px;overflow:hidden;flex-direction:column;box-shadow:0 8px 35px #000b}
+.chathead{padding:13px;background:#2a2026;display:flex;justify-content:space-between;align-items:center}.chatbody{padding:12px;overflow:auto;flex:1}.msg{padding:9px 11px;margin:8px 0;border-radius:10px;max-width:85%;background:#303036;white-space:pre-wrap;overflow-wrap:anywhere}.mine{background:#754b5a;margin-left:auto}.chatfoot{display:flex;gap:7px;padding:10px;border-top:1px solid #444}.chatfoot input{min-width:0;flex:1;background:#101012;color:white;border:1px solid #444;border-radius:7px;padding:10px}
+.small{font-size:12px;color:#aaa}.adminlist button{display:block;width:100%;text-align:left;margin:5px 0;background:#29292e;color:#fff}
+@media(max-width:500px){nav a{margin-left:7px;font-size:12px}.logo{font-size:18px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">RENTAL<span>BOYFRIEND</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#profiles">Profiles</a>
-<a href="#about">About</a>
-</nav>
-</header>
+<header><div class="logo">RENTAL<span> BOYFRIEND PUNE</span></div><nav><a href="#home">Home</a><a href="#profiles">Profile</a><a href="#about">About</a></nav><button id="accountBtn" onclick="openAuth()">Login / Register</button></header>
+<div class="hero" id="home"><small>YOUR COMPANION, YOUR CHOICE</small><h1>Never Feel <span>Alone.</span></h1><p>Looking for a companion for coffee, movies, dinner, events or a friendly conversation? Ask your questions in chat before booking.</p></div>
+<section id="profiles"><div class="heading"><h2>Meet Your Companion</h2><p class="muted">Pune • Friendly social companionship • Adults 18+ only</p></div>
+<div class="cards"><div class="card"><div class="photo">A</div><div class="info"><h3>Nathkhat Ahan</h3><p>📍 Pune</p><p>Coffee • Movies • Dinner • Events • City outings</p><div class="price">Packages and availability confirmed in chat</div><button onclick="openBooking()">Request a Booking</button></div></div></div></section>
+<section class="about" id="about"><div class="heading"><h2>About</h2></div><p>Friendly companionship for adults aged 18+. Meetups are in public places and activities are agreed in advance. This is a companionship service only; no sexual services or intimate contact are offered. Respect, consent and safety come first.</p></section>
+<footer><p>© 2026 Rental Boyfriend Pune</p><p>18+ Only • Public meetups • Respect • Consent • Safety</p></footer>
 
-<div class="hero" id="home">
-<small>YOUR COMPANION, YOUR CHOICE</small>
-<h1>Never Feel <span>Alone.</span></h1>
-<p>Looking for a companion for a coffee, movie, event or a friendly conversation? Find your companion here.</p>
-<div class="search">
-<input id="search" placeholder="Search by name or city..." oninput="filterCards()">
-<button onclick="filterCards()">Search</button>
-</div>
-</div>
+<div class="modalback" id="authBack"><div class="modal"><button class="close" onclick="hide('authBack')">✕</button><h2>Customer Login / Register</h2><label>Email</label><input id="authEmail" type="email" placeholder="Your email"><label>Password (minimum 6 characters)</label><input id="authPassword" type="password" placeholder="Password"><button onclick="signUp()">Create account</button><button class="secondary" onclick="signIn()">Login</button><p class="small" id="authStatus">Create an account or login to chat and book.</p></div></div>
 
-<section id="profiles">
-<div class="heading">
-<h2>Meet Our Companions</h2>
-<p>Choose a companion for your next outing.</p>
-</div>
-<div class="cards" id="cards">
-<div class="card" data-search="arjun pune">
-<div class="photo">A</div>
-<div class="info">
-<h3>Arjun, 25</h3>
-<p>📍 Pune</p>
-<p>Friendly • Coffee • Movies</p>
-<div class="price">₹499 / hour</div>
-<button class="book" onclick="openBooking('Arjun')">Book Now</button>
-</div>
-</div>
-<div class="card" data-search="rahul mumbai">
-<div class="photo">R</div>
-<div class="info">
-<h3>Rahul, 24</h3>
-<p>📍 Mumbai</p>
-<p>Outgoing • Events • Travel</p>
-<div class="price">₹599 / hour</div>
-<button class="book" onclick="openBooking('Rahul')">Book Now</button>
-</div>
-</div>
-<div class="card" data-search="rohan pune">
-<div class="photo">R</div>
-<div class="info">
-<h3>Rohan, 26</h3>
-<p>📍 Pune</p>
-<p>Calm • Conversation • Coffee</p>
-<div class="price">₹399 / hour</div>
-<button class="book" onclick="openBooking('Rohan')">Book Now</button>
-</div>
-</div>
-</div>
-</section>
+<div class="modalback" id="bookingBack"><div class="modal"><button class="close" onclick="hide('bookingBack')">✕</button><h2>Request a Booking</h2><form id="bookingForm"><label>Your name</label><input id="bName" required><label>Phone</label><input id="bPhone" type="tel" required><label>Activity</label><select id="bExperience"><option>Coffee date</option><option>Dinner date</option><option>Movie</option><option>City outing</option><option>Social / event companionship</option></select><label>Date</label><input id="bDate" type="date" required><label>Time</label><input id="bTime" type="time" required><label>Duration (hours)</label><input id="bDuration" type="number" min="1" value="1" required><label>Public meeting place</label><input id="bLocation" required><label>Payment</label><select id="bPayment"><option value="upi">UPI</option><option value="cash">Cash at meet</option></select><label>Notes (optional)</label><textarea id="bNotes"></textarea><button type="submit">Send booking request</button><p id="bookingStatus" class="small"></p></form></div></div>
 
-<section class="about" id="about">
-<div class="heading"><h2>About Us</h2></div>
-<p>We help adults connect with friendly companions for social outings and conversations. All bookings are subject to availability, mutual consent and safety guidelines. This is a companionship service, not a dating or escort service.</p>
-</section>
+<button id="chatLauncher" onclick="toggleChat()">Chat with Ahan</button>
+<div id="chatPanel"><div class="chathead"><div><b>Chat with Ahan</b><div class="small" id="chatIdentity">Login to ask questions</div></div><button class="secondary" onclick="toggleChat()">✕</button></div><div id="adminInbox" class="adminlist" style="display:none;padding:8px;border-bottom:1px solid #444;max-height:110px;overflow:auto"></div><div id="chatMessages" class="chatbody"><p class="small">Login or register to ask questions about packages, availability and activities before booking.</p></div><div class="chatfoot"><input id="chatInput" placeholder="Type your message..." maxlength="1500"><button onclick="sendMessage()">Send</button></div></div>
 
-<footer>
-<p>© 2026 Rental Boyfriend. All rights reserved.</p>
-<p>18+ Only • Respect • Consent • Safety</p>
-</footer>
-
-<div id="booking">
-<div class="modal">
-<button class="close" onclick="closeBooking()">✕</button>
-<h2>Request a Booking</h2>
-<form onsubmit="submitBooking(event)">
-<label>Selected Companion</label>
-<input id="companion" readonly>
-<label>Your Name</label>
-<input required placeholder="Enter your name">
-<label>Your Phone</label>
-<input required type="tel" placeholder="Phone number">
-<label>Preferred Date</label>
-<input required type="date" id="date">
-<label>Preferred Time</label>
-<input required type="time">
-<label>Meeting Location</label>
-<input required placeholder="Enter public meeting place">
-<label>Payment Method</label>
-<select required>
-<option value="">Select payment</option>
-<option>UPI</option>
-<option>Cash at Meet</option>
-</select>
-<button type="submit">Submit Booking Request</button>
-</form>
-</div>
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function filterCards(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
- card.style.display=card.dataset.search.includes(q)?'':'none';
- });
+/* SETUP: replace these two placeholders with your Supabase Project URL and Publishable key. */
+const SUPABASE_URL = "https://smhdarrljbkmacffwpua.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TWeY3Vgp2vkk9y4JtaUsmg_huRo3LOg";
+const ADMIN_EMAIL = "rupeshmohite500@gmail.com";
+let sb=null, currentUser=null, activeChatEmail=null, refreshTimer=null;
+if(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")){
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  init();
 }
-function openBooking(name){
- document.getElementById('companion').value=name;
- document.getElementById('booking').style.display='flex';
+function hide(id){document.getElementById(id).style.display='none'}
+function openAuth(){document.getElementById('authBack').style.display='flex'}
+function openBooking(){if(!currentUser){openAuth();return}document.getElementById('bookingBack').style.display='flex'}
+function toggleChat(){const p=document.getElementById('chatPanel');p.style.display=p.style.display==='flex'?'none':'flex';if(p.style.display==='flex'){if(!currentUser)openAuth();else loadMessages()}}
+function status(t){document.getElementById('authStatus').textContent=t}
+async function init(){
+ const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;updateAccount();
+ sb.auth.onAuthStateChange((_e,s)=>{currentUser=s?.user||null;updateAccount();if(currentUser)loadMessages()});
+ document.getElementById('bDate').min=new Date().toISOString().slice(0,10);
 }
-function closeBooking(){
- document.getElementById('booking').style.display='none';
+function updateAccount(){document.getElementById('accountBtn').textContent=currentUser?'Logout':'Login / Register';document.getElementById('chatIdentity').textContent=currentUser?currentUser.email:'Login to ask questions';if(currentUser&&document.getElementById('authBack').style.display==='flex')hide('authBack')}
+async function signUp(){if(!sb)return status('Website setup is not complete yet.');const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(password.length<6)return status('Password must be at least 6 characters.');const {error}=await sb.auth.signUp({email,password});status(error?error.message:'Account created. Check your email to confirm, then login.')}
+async function signIn(){if(!sb)return status('Website setup is not complete yet.');const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value});if(error)return status(error.message);currentUser=data.user;updateAccount();hide('authBack');if(document.getElementById('chatPanel').style.display==='flex')loadMessages()}
+async function signOut(){await sb.auth.signOut();currentUser=null;updateAccount()}
+document.getElementById('accountBtn').addEventListener('click',()=>{if(currentUser){if(confirm('Logout?'))signOut()}else openAuth()});
+async function sendMessage(){if(!sb)return alert('Website setup is not complete yet.');if(!currentUser){openAuth();return}const body=document.getElementById('chatInput').value.trim();if(!body)return;const isAdmin=currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();const thread_email=isAdmin?(activeChatEmail||''):currentUser.email;if(!thread_email){alert('Select a customer chat first.');return}const {error}=await sb.from('messages').insert({sender_id:currentUser.id,sender_email:currentUser.email,thread_email,body});if(error){alert(error.message);return}document.getElementById('chatInput').value='';loadMessages()}
+async function loadMessages(){
+ if(!sb||!currentUser)return;
+ const isAdmin=currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ document.getElementById('adminInbox').style.display=isAdmin?'block':'none';
+ if(isAdmin){
+  const {data,error}=await sb.from('messages').select('thread_email').order('created_at',{ascending:false}).limit(100);
+  if(!error){const emails=[...new Set((data||[]).map(x=>x.thread_email).filter(Boolean))];document.getElementById('adminInbox').innerHTML=emails.map(e=>`<button onclick="selectChat('${encodeURIComponent(e)}')">${escapeHtml(e)}</button>`).join('')||'<span class="small">No messages yet.</span>';}
+ }
+ if(isAdmin&&!activeChatEmail){document.getElementById('chatMessages').innerHTML='<p class="small">Select a customer above to view and reply.</p>';return}
+ const email=isAdmin?activeChatEmail:currentUser.email;
+ let query=sb.from('messages').select('*').eq('thread_email',email).order('created_at',{ascending:true}).limit(200);
+ const {data,error}=await query;
+ if(error){document.getElementById('chatMessages').textContent=error.message;return}
+ document.getElementById('chatMessages').innerHTML=(data||[]).map(m=>`<div class="msg ${(m.sender_id===currentUser.id)?'mine':''}"><div>${escapeHtml(m.body)}</div><div class="small">${escapeHtml(m.sender_email||'')} · ${new Date(m.created_at).toLocaleString()}</div></div>`).join('')||'<p class="small">No messages yet. Ask Ahan anything before booking.</p>';
+ document.getElementById('chatMessages').scrollTop=document.getElementById('chatMessages').scrollHeight;
 }
-document.getElementById('date').min=new Date().toISOString().split('T')[0];
-function submitBooking(e){
- e.preventDefault();
- alert('Booking form demo only. Online booking will be connected in the next setup step.');
-}
+function selectChat(e){activeChatEmail=decodeURIComponent(e);loadMessages()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('bookingForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb||!currentUser){document.getElementById('bookingStatus').textContent='Please login first.';return}
+ const row={customer_name:document.getElementById('bName').value.trim(),customer_contact:document.getElementById('bPhone').value.trim(),experience:document.getElementById('bExperience').value,booking_date:document.getElementById('bDate').value,booking_time:document.getElementById('bTime').value,duration:Number(document.getElementById('bDuration').value),meeting_location:document.getElementById('bLocation').value.trim(),payment_method:document.getElementById('bPayment').value,payment_status:'unpaid',booking_status:'pending',notes:document.getElementById('bNotes').value.trim()};
+ const {error}=await sb.from('bookings').insert(row);document.getElementById('bookingStatus').textContent=error?error.message:'Booking request sent! We will contact you after review.';if(!error)e.target.reset();
+});
+setInterval(()=>{if(currentUser&&document.getElementById('chatPanel').style.display==='flex')loadMessages()},8000);
 </script>
-</body>
-</html>
+</body></html>
