@@ -41,12 +41,13 @@ section{padding:42px 6%}.heading{text-align:center;margin-bottom:28px}.heading p
  </div>
  <div class="panel" style="padding:16px"><h3>Booking Requests</h3><div id="adminBookings"><p class="small">Loading bookings…</p></div></div>
 </section>
-\n<section class="about" id="about"><div class="heading"><h2>About</h2></div><p>Friendly companionship for adults aged 18+. Meetups are in public places and activities are agreed in advance. This is a companionship service only; no sexual services or intimate contact are offered. Respect, consent and safety come first.</p></section>
+<section id="myBookings" style="display:none"><div class="heading"><h2>My Booking Requests</h2><p class="muted">Check approval and payment details here.</p></div><div id="customerBookings" class="panel" style="padding:16px"></div></section>
+<section class="about" id="about"><div class="heading"><h2>About</h2></div><p>Friendly companionship for adults aged 18+. Meetups are in public places and activities are agreed in advance. This is a companionship service only; no sexual services or intimate contact are offered. Respect, consent and safety come first.</p></section>
 <footer><p>© 2026 Rental Boyfriend Pune</p><p>18+ Only • Public meetups • Respect • Consent • Safety</p></footer>
 
 <div class="modalback" id="authBack"><div class="modal"><button class="close" onclick="hide('authBack')">✕</button><h2>Customer Login / Register</h2><label>Email</label><input id="authEmail" type="email" placeholder="Your email"><label>Password (minimum 6 characters)</label><input id="authPassword" type="password" placeholder="Password"><button onclick="signUp()">Create account</button><button class="secondary" onclick="signIn()">Login</button><p class="small" id="authStatus">Create an account or login to chat and book.</p></div></div>
 
-<div class="modalback" id="bookingBack"><div class="modal"><button class="close" onclick="hide('bookingBack')">✕</button><h2>Request a Booking</h2><form id="bookingForm"><label>Your name</label><input id="bName" required><label>Phone</label><input id="bPhone" type="tel" required><label>Activity</label><select id="bExperience"><option>Coffee date</option><option>Dinner date</option><option>Movie</option><option>City outing</option><option>Social / event companionship</option></select><label>Date</label><input id="bDate" type="date" required><label>Time</label><input id="bTime" type="time" required><label>Duration (hours)</label><input id="bDuration" type="number" min="1" value="1" required><label>Public meeting place</label><input id="bLocation" required><label>Payment</label><select id="bPayment"><option value="upi">UPI</option><option value="cash">Cash at meet</option></select><label>Notes (optional)</label><textarea id="bNotes"></textarea><button type="submit">Send booking request</button><p id="bookingStatus" class="small"></p></form></div></div>
+<div class="modalback" id="bookingBack"><div class="modal"><button class="close" onclick="hide('bookingBack')">✕</button><h2>Request a Booking</h2><form id="bookingForm"><label>Your name</label><input id="bName" required><label>Phone</label><input id="bPhone" type="tel" required><label>Activity</label><select id="bExperience"><option>Coffee date</option><option>Dinner date</option><option>Movie</option><option>City outing</option><option>Social / event companionship</option></select><label>Date</label><input id="bDate" type="date" required><label>Time</label><input id="bTime" type="time" required><label>Duration (hours)</label><input id="bDuration" type="number" min="1" value="1" required><label>Public meeting place</label><input id="bLocation" required><label>Payment</label><select id="bPayment"><option value="upi">UPI</option><option value="cash">Cash at meet</option></select><p class="small">UPI payment is made only after your booking is approved and the final amount is confirmed. Payee: Rupesh Mohite · UPI ID: rupeshmohite500@oksbi</p><label>Notes (optional)</label><textarea id="bNotes"></textarea><button type="submit">Send booking request</button><p id="bookingStatus" class="small"></p></form></div></div>
 
 <button id="chatLauncher" onclick="toggleChat()">Chat with Ahan</button>
 <div id="chatPanel"><div class="chathead"><div><b>Chat with Ahan</b><div class="small" id="chatIdentity">Login to ask questions</div></div><button class="secondary" onclick="toggleChat()">✕</button></div><div id="adminInbox" class="adminlist" style="display:none;padding:8px;border-bottom:1px solid #444;max-height:110px;overflow:auto"></div><div id="chatMessages" class="chatbody"><p class="small">Login or register to ask questions about packages, availability and activities before booking.</p></div><div class="chatfoot"><input id="chatInput" placeholder="Type your message..." maxlength="1500"><button onclick="sendMessage()">Send</button></div></div>
@@ -71,8 +72,36 @@ async function refreshAdminDashboard(){
  const customers=[...new Set((msgs||[]).map(x=>x.thread_email).filter(x=>x && x!==ADMIN_EMAIL))];
  document.getElementById('adminCustomers').innerHTML=msgErr?`<p class="small">${escapeHtml(msgErr.message)}</p>`:(customers.map(e=>`<button onclick="openAdminConversation('${encodeURIComponent(e)}')">${escapeHtml(e)}</button>`).join('')||'<p class="small">No customer messages yet.</p>');
  const {data:bookings,error:bErr}=await sb.from('bookings').select('*').order('created_at',{ascending:false}).limit(100);
- document.getElementById('adminBookings').innerHTML=bErr?`<p class="small">${escapeHtml(bErr.message)}</p>`:((bookings||[]).map(b=>`<div style="border-top:1px solid #444;padding:12px 0"><b>${escapeHtml(b.customer_id||'Customer')}</b><p class="small">${escapeHtml(b.preferred_date||'')} ${escapeHtml(b.preferred_time||'')}</p><p class="small">${escapeHtml(b.meeting_location||'')} · ${escapeHtml(b.payment_method||'')} · ${escapeHtml(b.booking_status||'pending')}</p><p class="small">${escapeHtml(b.notes||'')}</p></div>`).join('')||'<p class="small">No booking requests yet.</p>');
+ document.getElementById('adminBookings').innerHTML=bErr?`<p class="small">${escapeHtml(bErr.message)}</p>`:((bookings||[]).map(b=>{const st=(b.booking_status||'pending').toLowerCase();const paid=(b.payment_status||'unpaid').toLowerCase();const id=String(b.id).replace(/'/g,'');const actions=st==='pending'?`<button onclick="adminUpdateBooking('${id}','approved')">Accept</button><button class="secondary" onclick="adminUpdateBooking('${id}','rejected')">Reject</button>`:'';const payAction=(st==='approved'&&paid!=='paid')?`<button onclick="adminUpdatePayment('${id}','paid')">Mark payment received</button>`:(paid==='paid'?`<button class="secondary" onclick="adminUpdatePayment('${id}','unpaid')">Mark unpaid</button>`:'');return `<div style="border-top:1px solid #444;padding:12px 0"><b>${escapeHtml(b.customer_id||'Customer')}</b><p class="small">${escapeHtml(b.preferred_date||'')} ${escapeHtml(b.preferred_time||'')}</p><p class="small">${escapeHtml(b.meeting_location||'')} · ${escapeHtml(b.payment_method||'')} · Booking: ${escapeHtml(st)} · Payment: ${escapeHtml(paid)}</p><p class="small">${escapeHtml(b.notes||'')}</p>${actions} ${payAction}</div>`}).join('')||'<p class="small">No booking requests yet.</p>');
 }
+async function refreshCustomerBookings(){
+ const panel=document.getElementById('myBookings');const target=document.getElementById('customerBookings');
+ if(!currentUser||isAdminUser()){panel.style.display='none';return;}
+ panel.style.display='block';
+ const {data,error}=await sb.from('bookings').select('*').eq('customer_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
+ if(error){target.innerHTML=`<p class="small">${escapeHtml(error.message)}</p>`;return;}
+ target.innerHTML=(data||[]).map(b=>{const st=(b.booking_status||'pending').toLowerCase();const paid=(b.payment_status||'unpaid').toLowerCase();const pay=b.payment_method==='upi'&&st==='approved'&&paid!=='paid'?`<div style="margin-top:10px;padding:12px;background:#242126;border-radius:8px"><b>UPI Payment</b><p class="small">Payee: Rupesh Mohite</p><p><b>UPI ID: rupeshmohite500@oksbi</b></p><button onclick="copyUpi()">Copy UPI ID</button><button class="secondary" onclick="openUpiApp()">Open UPI app</button><p class="small">Pay only the final amount confirmed by Ahan in chat. Your payment is marked received only after manual verification.</p></div>`:'';return `<div style="border-top:1px solid #444;padding:12px 0"><b>${escapeHtml(b.preferred_date||'')} · ${escapeHtml(b.preferred_time||'')}</b><p class="small">${escapeHtml(b.meeting_location||'')} · ${escapeHtml(b.payment_method||'')}</p><p>Booking status: <b>${escapeHtml(st)}</b> · Payment status: <b>${escapeHtml(paid)}</b></p>${pay}</div>`}).join('')||'<p class="small">No booking requests yet.</p>';
+}
+function copyUpi(){navigator.clipboard?.writeText('rupeshmohite500@oksbi').then(()=>alert('UPI ID copied.')).catch(()=>alert('UPI ID: rupeshmohite500@oksbi'));}
+function openUpiApp(){location.href='upi://pay?pa=rupeshmohite500@oksbi&pn=Rupesh%20Mohite&cu=INR';}
+async function adminUpdatePayment(id,nextStatus){
+ if(!isAdminUser()||!['paid','unpaid'].includes(nextStatus))return;
+ if(nextStatus==='paid'&&!confirm('Have you checked your UPI/bank account and confirmed that the payment was received?'))return;
+ const {error}=await sb.from('bookings').update({payment_status:nextStatus}).eq('id',id);
+ if(error){alert('Could not update payment status: '+error.message+'\nAdmin UPDATE permission may be required.');return;}
+ alert('Payment status updated: '+nextStatus);await refreshAdminDashboard();
+}
+async function adminUpdateBooking(id,nextStatus){
+ if(!isAdminUser())return alert('Admin login required.');
+ if(!['approved','rejected'].includes(nextStatus))return;
+ const action=nextStatus==='approved'?'accept':'reject';
+ if(!confirm('Are you sure you want to '+action+' this booking?'))return;
+ const {error}=await sb.from('bookings').update({booking_status:nextStatus}).eq('id',id);
+ if(error){alert('Could not update booking: '+error.message+'\nSupabase bookings table may need an UPDATE policy for admin.');return;}
+ alert('Booking '+nextStatus+'.');
+ await refreshAdminDashboard();
+}
+
 async function openAdminConversation(encoded){
  activeChatEmail=decodeURIComponent(encoded);
  document.getElementById('adminConversation').style.display='block';
@@ -100,7 +129,7 @@ async function init(){
  sb.auth.onAuthStateChange((_e,s)=>{currentUser=s?.user||null;updateAccount();if(currentUser)loadMessages()});
  document.getElementById('bDate').min=new Date().toISOString().slice(0,10);
 }
-function updateAccount(){document.getElementById('accountBtn').textContent=currentUser?'Logout':'Login / Register';document.getElementById('chatIdentity').textContent=currentUser?currentUser.email:'Login to ask questions';if(currentUser&&document.getElementById('authBack').style.display==='flex')hide('authBack');if(isAdminUser())refreshAdminDashboard();else document.getElementById('adminPanel').style.display='none'}
+function updateAccount(){document.getElementById('accountBtn').textContent=currentUser?'Logout':'Login / Register';document.getElementById('chatIdentity').textContent=currentUser?currentUser.email:'Login to ask questions';if(currentUser&&document.getElementById('authBack').style.display==='flex')hide('authBack');if(isAdminUser())refreshAdminDashboard();else document.getElementById('adminPanel').style.display='none';refreshCustomerBookings()}
 async function signUp(){if(!sb)return status('Website setup is not complete yet.');const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(password.length<6)return status('Password must be at least 6 characters.');const {error}=await sb.auth.signUp({email,password});status(error?error.message:'Account created. Check your email to confirm, then login.')}
 async function signIn(){if(!sb)return status('Website setup is not complete yet.');const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value});if(error)return status(error.message);currentUser=data.user;updateAccount();hide('authBack');if(document.getElementById('chatPanel').style.display==='flex')loadMessages()}
 async function signOut(){await sb.auth.signOut();currentUser=null;updateAccount()}
@@ -135,7 +164,7 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{e.pre
  const row={customer_id:currentUser.id,preferred_date:document.getElementById('bDate').value,preferred_time:document.getElementById('bTime').value,meeting_location:document.getElementById('bLocation').value.trim(),notes:bookingNotes,payment_method:document.getElementById('bPayment').value,payment_status:'unpaid',booking_status:'pending'};
  const {error}=await sb.from('bookings').insert(row);
  document.getElementById('bookingStatus').textContent=error?error.message:'Booking request sent! We will contact you after review.';
- if(!error){e.target.reset();if(isAdminUser())refreshAdminDashboard();}
+ if(!error){e.target.reset();hide('bookingBack');if(isAdminUser())refreshAdminDashboard();else refreshCustomerBookings();}
 });
 setInterval(()=>{if(currentUser&&document.getElementById('chatPanel').style.display==='flex')loadMessages()},8000);
 </script>
