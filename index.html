@@ -89,7 +89,8 @@ async function adminReply(){
  if(error){alert(error.message);return}
  document.getElementById('adminReplyInput').value='';await openAdminConversation(encodeURIComponent(activeChatEmail));
 }
-\nfunction hide(id){document.getElementById(id).style.display='none'}
+
+function hide(id){document.getElementById(id).style.display='none'}
 function openAuth(){document.getElementById('authBack').style.display='flex'}
 function openBooking(){if(!currentUser){openAuth();return}document.getElementById('bookingBack').style.display='flex'}
 function toggleChat(){const p=document.getElementById('chatPanel');p.style.display=p.style.display==='flex'?'none':'flex';if(p.style.display==='flex'){if(!currentUser)openAuth();else loadMessages()}}
